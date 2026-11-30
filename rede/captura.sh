@@ -16,8 +16,8 @@ SEGUNDOS=${2:-20}
 IFACE=${3:-if_e1}
 
 # o dumpcap e o programa que o Wireshark usa por baixo para capturar
-dumpcap -q -i $IFACE -a duration:$SEGUNDOS -w $NOME.pcapng
+# escrevemos para o stdout (-w -) e e o bash que cria o ficheiro, porque o dumpcap
+# nao tinha permissao para o criar na pasta
+dumpcap -q -i $IFACE -a duration:$SEGUNDOS -w - > $NOME.pcapng
 
-# o dumpcap cria o ficheiro so para o root, assim o buscar-logs.sh consegue le-lo
-chmod 644 $NOME.pcapng
 echo "Saved $NOME.pcapng"
